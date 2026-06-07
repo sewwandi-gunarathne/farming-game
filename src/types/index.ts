@@ -317,7 +317,7 @@ export interface ShipOrderItem {
   id: string;
   emoji: string;
   name: string;
-  qty: number;
+  quantity: number;
 }
 
 export interface ShipGift {
@@ -332,12 +332,14 @@ export interface ShipGift {
   emoji: string;
   name: string;
   amount: number;
+  quantity: number;
 }
 
 export interface ShipOrder {
   id: string;
   items: ShipOrderItem[];
   rewards: ShipGift[];
+  coinReward: number;
   timeLimit: number; // seconds captain waits
 }
 

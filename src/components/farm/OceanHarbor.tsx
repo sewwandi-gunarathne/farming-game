@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ShipState, Inventory } from "@/types";
 import { useState, useEffect } from "react";
+import { ShipGift } from "@/types";
 
 interface OceanHarborProps {
   shipState: ShipState;
@@ -671,7 +672,7 @@ export default function OceanHarbor({
                 >
                   💰 {order.coinReward}
                 </span>
-                {order.gifts.map((g, i) => (
+                {(order.rewards || []).map((g: ShipGift, i: number) => (
                   <span key={i} style={{ fontSize: "0.88rem" }} title={g.name}>
                     {g.emoji}
                   </span>
